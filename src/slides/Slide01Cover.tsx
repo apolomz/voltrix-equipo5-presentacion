@@ -132,7 +132,7 @@ export const Slide01Cover: React.FC = () => {
       {/* Footer note */}
       <div className="flex items-center justify-between text-xs text-slate-500 border-t border-slate-800/60 pt-2.5">
         <span>Python 3.12 · FastAPI · Pydantic v2 · NumPy · PostgreSQL 16 · Docker · Floci EKS</span>
-        <span className="font-mono text-slate-400">Presiona → o Espacio para avanzar · N para Notas</span>
+        <span className="font-mono text-slate-400">Presiona → o Espacio para avanzar</span>
       </div>
     </div>
   );

@@ -310,7 +310,6 @@ export const CascadeDiagram: React.FC = () => {
           </div>
           <p className="text-xs text-slate-300 leading-relaxed my-auto">{activeCase.explanation}</p>
           <div className="text-[11px] text-slate-400 border-t border-slate-800 pt-2">
-            Tip en clase: haz clic en cada escenario superior o en las tarjetas del diagrama para mostrar la ruta al profesor.
           </div>
         </div>
       </div>

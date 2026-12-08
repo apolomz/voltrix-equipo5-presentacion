@@ -9,10 +9,10 @@ export const Slide06Ec2Memory: React.FC = () => {
       <div className="flex items-end justify-between gap-4">
         <div>
           <h2 className="text-2xl font-bold text-white tracking-tight">
-            Despliegue Real en AWS EC2 y Presupuesto de Memoria
+            Despliegue en AWS EC2 y Presupuesto de Memoria
           </h2>
           <p className="text-sm text-slate-400 mt-0.5">
-            Instancia <code className="text-cyan-300">t2.micro / t3.micro</code> (1 GiB RAM):
+            Instancia <code className="text-cyan-300">t3.micro</code> (1 GiB RAM):
             aislamiento de red, usuario no-root y topes estrictos en{' '}
             <code className="text-emerald-300">docker-compose.yaml</code>.
           </p>
