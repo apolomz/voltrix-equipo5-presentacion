@@ -75,7 +75,7 @@ export const Slide10Closing: React.FC = () => {
         <div className="space-y-1">
           <div className="flex items-center gap-2 text-sm font-bold text-white">
             <Zap className="w-4 h-4 text-emerald-400" />
-            ¡Gracias! Quedamos atentos a sus preguntas
+            ¡Gracias! 
           </div>
           <div className="text-xs text-slate-400">
             {TEAM_MEMBERS.join(' · ')}
