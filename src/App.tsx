@@ -99,7 +99,6 @@ export function App() {
         onPrev={goPrev}
         onNext={goNext}
         notesOpen={notesOpen}
-        onToggleNotes={() => setNotesOpen((o) => !o)}
         isFullscreen={isFullscreen}
         onToggleFullscreen={() => void toggleFullscreen()}
       >

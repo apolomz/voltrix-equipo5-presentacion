@@ -223,12 +223,12 @@ export const SLIDES_META: SlideMetadata[] = [
   },
   {
     id: 10,
-    shortTitle: 'Lecciones y Cierre',
-    rubricTag: 'Conclusiones Técnicas',
+    shortTitle: '¿Qué aprendimos?',
+    rubricTag: 'Conclusiones',
     speakerNotes: {
       duracion: '35–40 s',
       guion:
-        'Como cierre, nuestro mayor reto fue integrar contratos heterogéneos en vivo —como lecturas en Watts frente a agregados en kWh o distintas convenciones de paginación— manteniendo latencia baja bajo un presupuesto estricto de 1 GiB de RAM en EC2. Aprendimos que en sistemas distribuidos reales la resiliencia explícita (cascada sin ocultar 404), el control de hilos BLAS y la observabilidad con X-Request-Id valen tanto como el paralelismo mismo. Gracias, quedamos atentos a sus preguntas.',
+        'Para cerrar, ¿qué aprendimos de este proyecto? Primero, que integrar microservicios de otros equipos en vivo nunca es solo pegar URLs: nos tocó adaptar unidades distintas como Watts y kWh, y manejar casos donde un servicio no tiene datos sin ocultar errores reales como un 404. Segundo, que el paralelismo depende del entorno: en local ProcessPool vuela, pero en una EC2 de 1 GiB de RAM toca cuidar cada mega con hilos, límites en Docker y control de concurrencia. Y tercero, que tener logs con X-Request-Id, pruebas automáticas y CI/CD nos salvó al depurar en clase. Muchas gracias, quedamos atentos a sus preguntas.',
       preguntas: [
         {
           pregunta: 'Si mañana tuvieran que escalar a 1,000 plantas en tiempo real, ¿qué cambiarían primero?',

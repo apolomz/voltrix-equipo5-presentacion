@@ -36,7 +36,7 @@ export const SpeakerNotesDrawer: React.FC<SpeakerNotesDrawerProps> = ({
           type="button"
           onClick={onClose}
           className="p-1.5 rounded-lg border border-slate-800 text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
-          title="Cerrar notas (N o Esc)"
+          title="Cerrar notas (Esc)"
         >
           <X className="w-4 h-4" />
         </button>
@@ -82,7 +82,7 @@ export const SpeakerNotesDrawer: React.FC<SpeakerNotesDrawerProps> = ({
       </div>
 
       <div className="px-4 py-2 border-t border-slate-800 bg-slate-900/50 text-[11px] text-slate-400 flex justify-between">
-        <span>Tecla N para ocultar</span>
+        <span>Esc para ocultar</span>
         <span className="font-mono">{slide.rubricTag}</span>
       </div>
     </aside>

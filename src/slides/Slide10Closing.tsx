@@ -1,25 +1,28 @@
 import React from 'react';
 import { TEAM_MEMBERS } from '../data/slidesMeta';
-import { Compass, Cpu, Network, ShieldAlert, ExternalLink, CheckCircle2, Zap } from 'lucide-react';
+import { Compass, Cpu, Network, Terminal, ExternalLink, CheckCircle2, Zap } from 'lucide-react';
 
 export const Slide10Closing: React.FC = () => {
-  const lessons = [
+  const learnings = [
     {
       icon: Network,
-      title: 'Contratos Heterogéneos en Vivo (W vs kWh)',
-      body: 'Integrar servicios reales reveló diferencias de unidades (W en Telemetría vs kWh en Reportes), paginación (X-Next-Offset vs total) y plantas sin histórico en Eq 4. La capa adaptadora y la cascada automática fueron clave.',
+      title: 'Integrar servicios reales no es solo consumir un endpoint',
+      body: 'Cada equipo tiene sus propios formatos: unos envían Watts, otros kWh y no siempre hay histórico para todas las plantas. Aprendimos a normalizar datos en una capa adaptadora y a activar el respaldo automático sin ocultar errores reales como un 404.',
+      footer: 'Trabajo real con Equipos 1, 2, 4 y 6',
       color: 'text-cyan-400 border-cyan-500/30 bg-cyan-500/5',
     },
     {
       icon: Cpu,
-      title: 'Optimización Estricta bajo 1 GiB de RAM',
-      body: 'Un ProcessPool sin control habría colapsado la instancia t2/t3.micro. Combinar mem_limit (384m + 256m), OPENBLAS_NUM_THREADS=1, ThreadPool (2w) y _SEMAFORO_GENERACION garantizó estabilidad total.',
+      title: 'Con 1 GiB de RAM, más procesos no siempre es mejor',
+      body: 'En local ProcessPool aceleraba bastante, pero en la EC2 levantar varios procesos duplicaba la memoria de NumPy y podía tumbar el servidor. Entendimos que ajustar hilos, poner límites en Docker y controlar peticiones concurrentes mantiene el servicio estable.',
+      footer: 'Paralelismo adaptado a producción',
       color: 'text-emerald-400 border-emerald-500/30 bg-emerald-500/5',
     },
     {
-      icon: ShieldAlert,
-      title: 'Resiliencia Explícita y Observabilidad',
-      body: 'Nunca ocultar errores de dominio (404 de Inventario se propaga; fallback solo si faltan series y DEMO_FALLBACK=true). X-Request-Id permitió depurar fallos entre células en segundos.',
+      icon: Terminal,
+      title: 'Sin logs claros ni pruebas, depurar en vivo es a ciegas',
+      body: 'Cuando algo fallaba entre microservicios en clase, rastrear el X-Request-Id en los logs nos permitió ubicar el problema rápido. Además, tener 122 tests y el deploy en GitHub Actions nos dio confianza para corregir y subir cambios sin miedo.',
+      footer: 'Trazabilidad y CI/CD en práctica',
       color: 'text-amber-400 border-amber-500/30 bg-amber-500/5',
     },
   ];
@@ -30,10 +33,10 @@ export const Slide10Closing: React.FC = () => {
       <div className="flex items-end justify-between gap-4">
         <div>
           <h2 className="text-2xl font-bold text-white tracking-tight">
-            Lecciones Aprendidas y Cierre
+            ¿Qué aprendimos del proyecto?
           </h2>
           <p className="text-sm text-slate-400 mt-0.5">
-            Aprendizajes reales de ingeniería paralela, distribuida e infraestructura en la nube.
+            Lo que nos dejó conectar microservicios reales, cuidar los recursos en la nube y trabajar entre equipos.
           </p>
         </div>
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-xs font-mono text-emerald-300 shrink-0">
@@ -42,9 +45,9 @@ export const Slide10Closing: React.FC = () => {
         </div>
       </div>
 
-      {/* 3 Lessons Cards */}
+      {/* 3 Learnings Cards */}
       <div className="grid grid-cols-3 gap-4 flex-1 min-h-0">
-        {lessons.map((item) => {
+        {learnings.map((item) => {
           const Icon = item.icon;
           return (
             <div
@@ -60,7 +63,7 @@ export const Slide10Closing: React.FC = () => {
               </div>
               <div className="pt-3 border-t border-slate-800/80 flex items-center gap-1.5 text-[11px] font-mono text-slate-300">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                Validado en producción y pruebas
+                {item.footer}
               </div>
             </div>
           );

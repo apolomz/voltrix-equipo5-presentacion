@@ -41,31 +41,50 @@ export const Slide08RealIntegration: React.FC = () => {
         </span>
       </div>
 
-      {/* Side-by-side Evidence Slots */}
-      <div className="grid grid-cols-2 gap-4 flex-1 min-h-0">
+      {/* 4 Evidence Slots in 2x2 Grid */}
+      <div className="grid grid-cols-2 grid-rows-2 gap-3 flex-1 min-h-0">
         <EvidenceSlot
-          filename="evidencia-consumo-proveedores.png"
-          title="Eq 5 consumiendo Eq 1 (Inventario), Eq 2 (Telemetría) y Eq 4 (Reportes)"
-          badgeText="Proveedores"
-          caption="Logs de Equipos 1, 2 y 4 recibiendo peticiones de equipo-5 y conmutación automática a Telemetría para PL-002/PL-003."
+          compact
+          filename="evidencia_consumo_equipo_1.jpeg"
+          title="Eq 1 (Inventario) — GET /plantas y /activos"
+          badgeText="Inventario"
+          caption="Logs en Inventario respondiendo 200 OK a equipo-5 con requestId propagado."
           simulatedLines={[
-            '[Eq 1 Inventario] GET /plantas/PL-002 X-Equipo-Consumidor=equipo-5 -> 200',
-            '[Eq 4 Reportes]   GET /reportes?plantaId=PL-002 -> [] (0 obs.)',
-            '[Eq 5 Cascada]    Reportes < 2 obs. -> conmutando a Telemetria (Eq 2)',
-            '[Eq 2 Telemetria] GET /telemetria/PL-002?metrica=potencia -> 200 (W->kW)',
+            '[Eq 1 Inventario] GET /plantas/PL-001 equipo=equipo-5 -> 200',
+            '[Eq 1 Inventario] GET /activos equipo=equipo-5 -> 200',
           ]}
         />
 
         <EvidenceSlot
-          filename="evidencia-consumo-eq6.png"
-          title="Equipo 6 (Mantenimiento Predictivo) consumiendo Equipo 5 en EC2"
+          compact
+          filename="evidencia_consumo_equipo_3.jpeg"
+          title="Telemetría — GET /telemetria/PL-002 (W → kW)"
+          badgeText="Telemetría"
+          caption="Logs de Telemetría atendiendo petición desde EC2 (13.59.129.153) para equipo-5 (200 OK)."
+          simulatedLines={[
+            '[Telemetria] GET /telemetria/PL-002?metrica=potencia equipoConsumidor=equipo-5 -> 200',
+          ]}
+        />
+
+        <EvidenceSlot
+          compact
+          filename="evidencia_consumo_equipo_4.jpeg"
+          title="Eq 4 (Reportes) — GET /reportes/generacion"
+          badgeText="Reportes"
+          caption="Logs en reportes.acceso (Eq 4) atendiendo peticiones de equipo-5 en 5–14 ms (200 OK)."
+          simulatedLines={[
+            '[Eq 4 Reportes] GET /reportes/generacion equipo=equipo-5 -> 200 5ms',
+          ]}
+        />
+
+        <EvidenceSlot
+          compact
+          filename="evidencia-consumo-eq6.jpeg"
+          title="Eq 6 (Mantenimiento) → Eq 5 en EC2"
           badgeText="Consumidor Eq 6"
-          caption="Logs de EC2 mostrando a Equipo 6 consultando GET /pronosticos/{plantaId} con 200 OK y respuesta JSON persistida."
+          caption="Logs en EC2 mostrando a equipo-6 consumiendo GET /pronosticos/PL-001 y PL-002 (200 OK)."
           simulatedLines={[
             'equipo_consumidor=equipo-6 method=GET path=/pronosticos/PL-001 status=200',
-            '{ "planta_id": "PL-001", "metodo": "regresion_lineal",',
-            '  "frecuencia": "hora", "valores": [ {"generacion_kwh": 412.84}, ... ] }',
-            'X-Request-Id propagado y almacenado en PostgreSQL 16 (JSONB)',
           ]}
         />
       </div>

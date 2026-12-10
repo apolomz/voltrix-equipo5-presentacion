@@ -110,7 +110,7 @@ export const Slide07FlociK8s: React.FC = () => {
         </div>
 
         {/* Right: Evidence Slot */}
-        <div className="col-span-6 min-h-0">
+        <div className="col-span-6 h-full min-h-0 overflow-hidden">
           <EvidenceSlot
             filename="evidencia-floci-kubectl.png"
             title="kubectl --context voltrix-equipo5 get pods,svc,deploy -n voltrix-equipo5"

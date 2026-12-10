@@ -135,7 +135,7 @@ export const Slide06Ec2Memory: React.FC = () => {
         </div>
 
         {/* Right: Evidence Slot */}
-        <div className="col-span-6 min-h-0">
+        <div className="col-span-6 h-full min-h-0 overflow-hidden">
           <EvidenceSlot
             filename="evidencia-ec2-memoria.png"
             title="SSH EC2 — docker stats --no-stream & free -m"

@@ -40,9 +40,13 @@ export const EvidenceSlot: React.FC<EvidenceSlotProps> = ({
 
   return (
     <>
-      <div className="relative flex flex-col rounded-xl border border-slate-800 bg-[#0d1422]/90 overflow-hidden h-full">
+      <div className="relative flex flex-col rounded-xl border border-slate-800 bg-[#0d1422]/90 overflow-hidden h-full min-h-0">
         {/* Header bar */}
-        <div className="flex items-center justify-between gap-2 px-3 py-2 border-b border-slate-800/80 bg-slate-900/60">
+        <div
+          className={`flex items-center justify-between gap-2 px-3 border-b border-slate-800/80 bg-slate-900/60 shrink-0 ${
+            compact ? 'py-1.5' : 'py-2'
+          }`}
+        >
           <div className="flex items-center gap-2 min-w-0">
             <ImageIcon className="w-4 h-4 text-cyan-400 shrink-0" />
             <span className="text-xs font-semibold text-slate-200 truncate">{title}</span>
@@ -60,24 +64,28 @@ export const EvidenceSlot: React.FC<EvidenceSlotProps> = ({
           ) : (
             <span className="inline-flex items-center gap-1 rounded-md bg-amber-500/10 border border-amber-500/25 px-2 py-0.5 text-[10px] font-mono text-amber-300 shrink-0">
               <FileWarning className="w-3 h-3" />
-              Slot PNG
+              Sin captura
             </span>
           )}
         </div>
 
         {/* Hidden img probe so broken image icon NEVER renders */}
-        <img
-          src={src}
-          alt={title}
-          onLoad={() => setStatus('loaded')}
-          onError={() => setStatus('missing')}
+        <div
           className={
             status === 'loaded'
-              ? 'w-full flex-1 object-contain bg-[#060911] cursor-zoom-in max-h-full min-h-0 p-1'
+              ? 'flex-1 min-h-0 w-full bg-[#060911] flex items-center justify-center p-1.5 overflow-hidden cursor-zoom-in'
               : 'hidden'
           }
           onClick={() => status === 'loaded' && setLightboxOpen(true)}
-        />
+        >
+          <img
+            src={src}
+            alt={title}
+            onLoad={() => setStatus('loaded')}
+            onError={() => setStatus('missing')}
+            className="max-w-full max-h-full w-auto h-auto object-contain"
+          />
+        </div>
 
         {status !== 'loaded' && (
           <div
@@ -109,7 +117,11 @@ export const EvidenceSlot: React.FC<EvidenceSlotProps> = ({
         )}
 
         {status === 'loaded' && (
-          <div className="px-3 py-1.5 border-t border-slate-800/80 bg-slate-900/40 flex items-center justify-between text-[11px] text-slate-400">
+          <div
+            className={`px-3 border-t border-slate-800/80 bg-slate-900/40 flex items-center justify-between text-[11px] text-slate-400 shrink-0 ${
+              compact ? 'py-1' : 'py-1.5'
+            }`}
+          >
             <span className="flex items-center gap-1.5 truncate">
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
               <span className="truncate">{caption}</span>

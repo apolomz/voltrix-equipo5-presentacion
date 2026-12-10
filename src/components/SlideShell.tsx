@@ -5,7 +5,6 @@ import {
   ChevronRight,
   Maximize2,
   Minimize2,
-  StickyNote,
   Zap,
   Layers,
 } from 'lucide-react';
@@ -17,7 +16,6 @@ interface SlideShellProps {
   onPrev: () => void;
   onNext: () => void;
   notesOpen: boolean;
-  onToggleNotes: () => void;
   isFullscreen: boolean;
   onToggleFullscreen: () => void;
   children: React.ReactNode;
@@ -30,7 +28,6 @@ export const SlideShell: React.FC<SlideShellProps> = ({
   onPrev,
   onNext,
   notesOpen,
-  onToggleNotes,
   isFullscreen,
   onToggleFullscreen,
   children,
@@ -97,11 +94,6 @@ export const SlideShell: React.FC<SlideShellProps> = ({
               Espacio
             </kbd>
             <span>navegar</span>
-            <span>·</span>
-            <kbd className="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">
-              N
-            </kbd>
-            <span>notas</span>
             <span>·</span>
             <kbd className="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">
               F
@@ -174,22 +166,8 @@ export const SlideShell: React.FC<SlideShellProps> = ({
           )}
         </div>
 
-        {/* Right: Speaker notes & Fullscreen buttons */}
+        {/* Right: Fullscreen button */}
         <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={onToggleNotes}
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-xs font-medium transition-colors cursor-pointer ${
-              notesOpen
-                ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-200'
-                : 'bg-slate-900/70 border-slate-800 text-slate-300 hover:bg-slate-800'
-            }`}
-            title="Notas de orador (Tecla N)"
-          >
-            <StickyNote className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Notas (N)</span>
-          </button>
-
           <button
             type="button"
             onClick={onToggleFullscreen}
